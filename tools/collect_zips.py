@@ -1,3 +1,4 @@
+
 # SPDX-License-Identifier: BSD-3-Clause
 """
 Collect the newest zip of every add-on the somepanic repository publishes, checked, for each feed:
@@ -5,8 +6,8 @@ Collect the newest zip of every add-on the somepanic repository publishes, check
     python3 tools/collect_zips.py STAGING
 
 Our own add-ons come from their latest GitHub release (a zip, or one per architecture, and SHA256SUMS). PlexMod for
-Kodi (PM4K), Plex Uno and their skins come unchanged from the Kodi repositories their authors publish (Don't Panic,
-Maybe Panic, p3i), checked against those feeds' addons.xml.md5. STAGING (new) gets the zips and manifest.json, which tools/build_site.py reads.
+Kodi (PM4K) and its skins come unchanged from the Kodi repositories their authors publish (Don't Panic, p3i),
+checked against those feeds' addons.xml.md5. STAGING (new) gets the zips and manifest.json, which tools/build_site.py reads.
 With GITHUB_TOKEN set, it goes to GitHub's API, and nowhere else.
 """
 
@@ -32,18 +33,15 @@ API = 'https://api.github.com'
 USER_AGENT = 'somepanic-kodi-repository'
 DONT_PANIC = 'https://raw.githubusercontent.com/pannal/dontpanickodi/master/omega/zips/'  # Kodi 20.90 and newer
 P3I = 'https://raw.githubusercontent.com/pannal/p3i_repo/master/omega/zips/'  # Kodi 20.90 and newer
-MAYBE_PANIC = 'https://raw.githubusercontent.com/FilHarr/maybepanic/main/'  # zips/: Kodi 21, piers/zips/: Kodi 22
 
 # per feed: the architecture a per-architecture release ships for it, its launcher's ELF class and machine
 # (ARM 40, AArch64 183), and the platform Kodi knows it by (CoreELEC 21's 32-bit Kodi has no linux-armv7)
 ARCHITECTURES = {'omega': ('arm', 1, 40, 'linux'), 'piers': ('aarch64', 2, 183, 'linux-aarch64')}
 
 # Our add-ons come from their releases. An upstream add-on goes into each list its own repository offers that Kodi:
-# Don't Panic and p3i serve Kodi 20.90 and newer from one feed, Maybe Panic has a feed for Kodi 21 and one for Kodi 22.
+# Don't Panic and p3i serve Kodi 20.90 and newer from one feed.
 BOTH_FROM_DONT_PANIC = {'omega': DONT_PANIC, 'piers': DONT_PANIC}
 BOTH_FROM_P3I = {'omega': P3I, 'piers': P3I}
-BOTH_FROM_MAYBE_PANIC = {'omega': MAYBE_PANIC + 'zips/', 'piers': MAYBE_PANIC + 'piers/zips/'}
-KODI_21_FROM_MAYBE_PANIC = {'omega': MAYBE_PANIC + 'zips/'}
 
 SOURCES = (
     {'id': 'script.silomod', 'release': 'somepanic/SM4K'},
@@ -59,10 +57,6 @@ SOURCES = (
         'id': 'skin.p3i.estuary',
         'feeds': BOTH_FROM_P3I,
     },  # p3i's own Python and binary builds stay out: p3i firmware only
-    {'id': 'script.plexmod-uno', 'feeds': BOTH_FROM_MAYBE_PANIC},
-    {'id': 'skin.plextuary-uno', 'feeds': BOTH_FROM_MAYBE_PANIC},
-    {'id': 'skin.plextuaryce-uno', 'feeds': KODI_21_FROM_MAYBE_PANIC},
-    {'id': 'skin.plextuarycpm-uno', 'feeds': KODI_21_FROM_MAYBE_PANIC},
 )
 
 
