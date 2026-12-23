@@ -11,12 +11,6 @@
     "home": "https://github.com/somepanic/JM4K",
     "kind": "addon"
   },
-  "script.plexmod-uno": {
-    "name": "Plex Uno",
-    "about": "FilHarr's reworked PlexMod: browse and play your Plex server.",
-    "home": "https://github.com/FilHarr/plex-for-kodi",
-    "kind": "addon"
-  },
   "script.plexmod": {
     "name": "PlexMod for Kodi (PM4K)",
     "about": "pannal's Plex client for Kodi.",
@@ -40,24 +34,6 @@
     "about": "Adds more fonts to Kodi.",
     "home": "https://github.com/pannal/dontpanickodi",
     "kind": "addon"
-  },
-  "skin.plextuary-uno": {
-    "name": "Plextuary Uno",
-    "about": "Kodi's Estuary skin, modded for Plex Uno, SiloMod and JellyMod.",
-    "home": "https://github.com/FilHarr/maybepanic",
-    "kind": "skin"
-  },
-  "skin.plextuaryce-uno": {
-    "name": "Plextuary CoreELEC Uno",
-    "about": "Plextuary Uno for CoreELEC.",
-    "home": "https://github.com/FilHarr/maybepanic",
-    "kind": "skin"
-  },
-  "skin.plextuarycpm-uno": {
-    "name": "Plextuary CE Custom Builds Uno",
-    "about": "Plextuary Uno for CoreELEC custom builds (U3k, avdvplus, p3i, CPM).",
-    "home": "https://github.com/FilHarr/maybepanic",
-    "kind": "skin"
   },
   "skin.plextuary": {
     "name": "Plextuary",

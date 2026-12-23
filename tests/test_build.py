@@ -20,7 +20,7 @@ import build_site as build
 
 from .helpers import REPO, addon_zip, elf, sha256
 
-REPOSITORY_ZIP = 'repository.somepanic-1.0.0.zip'
+REPOSITORY_ZIP = 'repository.somepanic-1.0.1.zip'
 
 
 class BuildTest(unittest.TestCase):

@@ -1,6 +1,6 @@
 # somepanic Kodi repository
 
-One Kodi repository for SiloMod (SM4K), JellyMod (JM4K), Plex Uno, PlexMod for Kodi (PM4K), CoreTube, their skins and
+One Kodi repository for SiloMod (SM4K), JellyMod (JM4K), PlexMod for Kodi (PM4K), CoreTube, their skins and
 our log uploader, at https://somepanic.github.io/.
 
 ## Install in Kodi
@@ -30,8 +30,6 @@ that Kodi.
 | Log uploader | `script.pm4k.loguploader` | the latest release of [somepanic/script.pm4k.loguploader](https://github.com/somepanic/script.pm4k.loguploader) | both |
 | PlexMod for Kodi, its fonts and Plextuary skins | `script.plexmod`, `script.mcfontface`, `skin.plextuary`, `skin.plextuaryce`, `skin.plextuarycpm` | pannal's [Don't Panic](https://github.com/pannal/dontpanickodi) repository, unchanged | both |
 | p3i Estuary skin | `skin.p3i.estuary` | pannal's [p3i](https://github.com/pannal/p3i_repo) repository, unchanged | both |
-| Plex Uno and Plextuary Uno | `script.plexmod-uno`, `skin.plextuary-uno` | FilHarr's [Maybe Panic](https://github.com/FilHarr/maybepanic) repository, unchanged | both (Kodi 22 gets Plextuary Uno 22.x) |
-| Plextuary CE Uno skins | `skin.plextuaryce-uno`, `skin.plextuarycpm-uno` | Maybe Panic, unchanged | Kodi 21 |
 
 The p3i repository's own builds of other add-ons are left out: they are made for p3i firmware only.
 

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: BSD-3-Clause
 """
 tools/collect_zips.py: the newest zip of every add-on, checked, for both feeds. Our add-ons come from their GitHub releases,
-PM4K and Plex Uno unchanged from Don't Panic and Maybe Panic. The fake web answers at the real addresses.
+PM4K unchanged from Don't Panic. The fake web answers at the real addresses.
 """
 
 import hashlib
@@ -17,7 +17,6 @@ from .helpers import FakeWeb, addon_xml, addon_zip, elf, sums
 
 API = 'https://api.github.com/repos'
 DONT_PANIC = 'https://raw.githubusercontent.com/pannal/dontpanickodi/master/omega/zips/'
-MAYBE_PANIC = 'https://raw.githubusercontent.com/FilHarr/maybepanic/main/'
 P3I = 'https://raw.githubusercontent.com/pannal/p3i_repo/master/omega/zips/'
 
 
@@ -65,12 +64,6 @@ class World:
         for skin in ('skin.plextuary', 'skin.plextuaryce', 'skin.plextuarycpm'):
             self.offer(DONT_PANIC, skin, '4.0.0-pm4k1.9', '4.0.0-pm4k1.15', gui='5.17.0')
         self.offer(P3I, 'skin.p3i.estuary', '8.8.9', '8.8.25', gui='5.17.0')
-        for feed in ('zips/', 'piers/zips/'):
-            self.offer(MAYBE_PANIC + feed, 'script.plexmod-uno', '0.4.3', '0.4.4')
-        self.offer(MAYBE_PANIC + 'zips/', 'skin.plextuary-uno', '0.1.1', '0.1.2', gui='5.17.0')
-        self.offer(MAYBE_PANIC + 'piers/zips/', 'skin.plextuary-uno', '22.0.0', '22.0.1', gui='5.18.0')
-        for skin in ('skin.plextuaryce-uno', 'skin.plextuarycpm-uno'):
-            self.offer(MAYBE_PANIC + 'zips/', skin, '0.1.2', '0.1.3', gui='5.17.0')
         for base, addons in self.feeds.items():
             root = ET.Element('addons')
             for addon_id, versions in addons.items():
@@ -119,24 +112,7 @@ class CollectTest(unittest.TestCase):
             'skin.plextuarycpm': ('4.0.0-pm4k1.15', world.newest[(DONT_PANIC, 'skin.plextuarycpm')]),
             'skin.p3i.estuary': ('8.8.25', world.newest[(P3I, 'skin.p3i.estuary')]),
         }
-        expected = {
-            'omega': dict(
-                both,
-                **{
-                    'script.plexmod-uno': ('0.4.4', world.newest[(MAYBE_PANIC + 'zips/', 'script.plexmod-uno')]),
-                    'skin.plextuary-uno': ('0.1.2', world.newest[(MAYBE_PANIC + 'zips/', 'skin.plextuary-uno')]),
-                    'skin.plextuaryce-uno': ('0.1.3', world.newest[(MAYBE_PANIC + 'zips/', 'skin.plextuaryce-uno')]),
-                    'skin.plextuarycpm-uno': ('0.1.3', world.newest[(MAYBE_PANIC + 'zips/', 'skin.plextuarycpm-uno')]),
-                },
-            ),
-            'piers': dict(
-                both,
-                **{
-                    'script.plexmod-uno': ('0.4.4', world.newest[(MAYBE_PANIC + 'piers/zips/', 'script.plexmod-uno')]),
-                    'skin.plextuary-uno': ('22.0.1', world.newest[(MAYBE_PANIC + 'piers/zips/', 'skin.plextuary-uno')]),
-                },
-            ),
-        }
+        expected = {'omega': both, 'piers': both}
         for feed, arch, platform in (('omega', 'arm', 'linux'), ('piers', 'aarch64', 'linux-aarch64')):
             for addon_id, (version, data) in expected[feed].items():
                 entry = staged[(feed, addon_id)]

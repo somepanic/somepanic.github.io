@@ -1,4 +1,3 @@
-
 # SPDX-License-Identifier: BSD-3-Clause
 """
 Collect the newest zip of every add-on the somepanic repository publishes, checked, for each feed:
